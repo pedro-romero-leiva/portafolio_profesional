@@ -437,6 +437,54 @@ details{border:0;border-top:1px solid var(--line);border-radius:0;background:non
 .mus.on .nt{display:none}.mus.on .wv{display:block}.mus.on{border-color:var(--acc)}
 @keyframes eq{50%{transform:scaleY(.4)}}
 @media(prefers-reduced-motion:reduce){.mus .wv rect{animation:none}}
+
+/* ---------- móvil: nada se sale de la pantalla ---------- */
+html{overflow-x:hidden}
+.st3{overflow:hidden;contain:paint}
+#museo .pin{overflow:hidden}
+
+/* ---------- móvil: interacción ---------- */
+button,a,input,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.chip:active,.btn:active,.tool:active,.fr:active,.door:active,.opts button:active{transform:scale(.96)}
+.mnu{display:none}.mnu svg path{stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;transition:transform .3s;transform-origin:12px 12px}
+.mnu.x .b1{transform:translateY(4px) rotate(45deg)}.mnu.x .b2{transform:translateY(-4px) rotate(-45deg)}
+#sheet{position:fixed;top:64px;inset-inline:0;z-index:19;background:var(--bg);border-bottom:1px solid var(--ink);padding:8px max(5vw,16px) 18px;display:grid;animation:sheetin .3s}
+#sheet[hidden]{display:none}
+#sheet a{font:600 28px/1.1 Fraunces,Georgia,serif;text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+#sheet a:last-child{border-bottom:0}
+@keyframes sheetin{from{transform:translateY(-10px);opacity:0}}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;translate:-50% 30px;opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);font:600 15px 'Instrument Sans',sans-serif;padding:12px 18px;border-radius:3px;transition:opacity .3s,translate .3s;white-space:nowrap}
+#toast.on{opacity:1;translate:-50% 0}
+.rbar .sm{display:none}
+#pass{bottom:calc(16px + env(safe-area-inset-bottom))}
+@media(max-width:820px){
+ nav{background:var(--bg);padding-block:10px;border-bottom:1px solid transparent;transition:border-color .3s}
+ nav.sc{border-bottom-color:var(--line)}
+ nav div a{display:none!important}
+ .mnu{display:grid}
+ nav div{gap:8px}
+ .rbar{flex-wrap:nowrap;justify-content:space-between;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 10px;gap:6px}
+ .rbar b{flex:1;min-width:0;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .rbar .chip{min-width:44px;padding:0 12px}
+ .rbar .lg{display:none}.rbar .sm{display:inline;font-size:18px}
+ #pass{left:50%;translate:-50% 20px;padding:6px 12px;font-size:12.5px}
+ #pass.show{translate:-50% 0}
+ #pass i{width:10px;height:10px}#pass span{gap:4px}#pass em{white-space:nowrap}
+ input[type=range]{height:38px}
+ .chip{min-height:46px}
+}
+@media(max-width:900px){
+ #room .lab{gap:0}
+ #room .lesson{display:contents}
+ #room .lesson>*{order:1}
+ #room .stage{order:2;margin-top:18px}
+ #room .steps{order:3;margin-top:22px}
+ #room .aha{order:4}
+ #room .lesson>.btn{order:5;justify-self:start}
+ #room .rm{padding-top:8px}
+ .say{font-size:17px;min-height:0}
+}
+body.menu-open #pass{opacity:0}
 </style>
 </head>
 <body>
@@ -445,8 +493,10 @@ details{border:0;border-top:1px solid var(--line);border-radius:0;background:non
 <div id="bar"></div>
 <nav aria-label="Principal">
  <b>Pedro Romero<i>.</i></b>
- <div><a href="#sobre">Sobre mí</a><a href="#museo">Museo</a><a href="#mas">Proyectos</a><a href="#contacto">Contacto</a><button class="tog mus" id="mus" title="Música generada con matemática" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="nt" d="M9 18V6l10-2v12"/><circle class="nt" cx="6.5" cy="18" r="2.5"/><circle class="nt" cx="16.5" cy="16" r="2.5"/><g class="wv"><rect x="3" y="10" width="2.4" height="4" rx="1"/><rect x="7.5" y="7" width="2.4" height="10" rx="1"/><rect x="12" y="4" width="2.4" height="16" rx="1"/><rect x="16.5" y="8" width="2.4" height="8" rx="1"/></g></svg></button><button class="tog" id="tog" aria-label="Cambiar a modo claro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" class="sun"/><path class="sun" d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/><path class="moon" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button></div>
+ <div><a href="#sobre">Sobre mí</a><a href="#museo">Museo</a><a href="#mas">Proyectos</a><a href="#contacto">Contacto</a><button class="tog mnu" id="mnu" aria-expanded="false" aria-controls="sheet" aria-label="Abrir el menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="b1" d="M4 8h16"/><path class="b2" d="M4 16h16"/></svg></button><button class="tog mus" id="mus" title="Música generada con matemática" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="nt" d="M9 18V6l10-2v12"/><circle class="nt" cx="6.5" cy="18" r="2.5"/><circle class="nt" cx="16.5" cy="16" r="2.5"/><g class="wv"><rect x="3" y="10" width="2.4" height="4" rx="1"/><rect x="7.5" y="7" width="2.4" height="10" rx="1"/><rect x="12" y="4" width="2.4" height="16" rx="1"/><rect x="16.5" y="8" width="2.4" height="8" rx="1"/></g></svg></button><button class="tog" id="tog" aria-label="Cambiar a modo claro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" class="sun"/><path class="sun" d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/><path class="moon" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button></div>
 </nav>
+<div id="sheet" hidden><a href="#sobre">Sobre mí</a><a href="#museo">El museo</a><a href="#tesis">Mi tesis</a><a href="#mas">Proyectos</a><a href="#tray">Trayectoria</a><a href="#contacto">Contacto</a></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <div id="plac" aria-hidden="true"><b id="plb">Esfera</b><span id="pls">x² + y² + z² = r²</span></div>
 <div id="pass" role="status"><span id="stamps"></span><em id="passTxt" style="font-style:normal">Museo: 0 de 10 salas</em></div>
 
@@ -545,7 +595,7 @@ details{border:0;border-top:1px solid var(--line);border-radius:0;background:non
    <header class="rv"><span class="k">Mi tesis</span><h2>Un libro para la olimpiada de primaria</h2><p>Recurso educativo abierto para la OLCOMEP de 6.º año, área de Números, basado en el método Singapur. En coautoría con Nancy Hidalgo Gutiérrez y bajo la dirección de M.Sc. Reiman Acuña Chacón (TEC).</p></header>
    <div class="bookwrap"><div id="book" aria-label="Libro OLCOMEP 6.º año, Números"></div></div>
    <div class="row c bctl"><button class="chip" id="bprev" aria-label="Página anterior">←</button><span id="bpg">Portada</span><button class="chip" id="bnext" aria-label="Página siguiente">→</button></div>
-   <p class="hint2">Arrastrá la esquina de una página para pasarla.</p>
+   <p class="hint2" id="bhint">Arrastrá la esquina de una página para pasarla.</p>
    <div class="tools rv">
     <button class="tool" data-r="bar"><b>Método de barras</b><span>Dividir es agrupar</span><i>Probar →</i></button>
     <button class="tool" data-r="blq"><b>Bloques factorizables</b><span>Primos que arman cuadrados</span><i>Probar →</i></button>
@@ -601,7 +651,7 @@ details{border:0;border-top:1px solid var(--line);border-radius:0;background:non
  </section>
 </main>
 <div id="room" hidden role="dialog" aria-modal="true" aria-labelledby="roomName">
- <div class="rbar"><button class="chip" id="rPrev" aria-label="Sala anterior">←</button><b id="roomName">Sala</b><button class="chip" id="rNext" aria-label="Sala siguiente">→</button><button class="chip p" id="rClose">Volver al museo</button></div>
+ <div class="rbar"><button class="chip" id="rPrev" aria-label="Sala anterior">←</button><b id="roomName">Sala</b><button class="chip" id="rNext" aria-label="Sala siguiente">→</button><button class="chip p" id="rClose" aria-label="Volver al museo"><span class="lg">Volver al museo</span><span class="sm" aria-hidden="true">✕</span</button></div>
  <div class="rm" id="r-mat">
   <div class="lab">
    <div class="lesson">
@@ -779,7 +829,9 @@ function stamp(k){if(got.has(k))return;got.add(k);document.querySelector(`#stamp
  $('passTxt').textContent=got.size===10?'¡Recorriste todo el museo!':`Museo: ${got.size} de 10 salas`;if(got.size===10)$('pass').classList.add('done')}
 
 /* ---------- salas: ayuda por pasos ---------- */
-function tick(r,i){const L=[...document.querySelectorAll(`#r-${r} .steps li`)],li=L[i-1];if(!li||li.classList.contains('ok'))return;li.classList.add('ok');stamp(r);if(L.every(l=>l.classList.contains('ok')))document.querySelector(`#r-${r} .aha`).classList.add('on')}
+let toastT=0;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2200)}
+function tick(r,i){const L=[...document.querySelectorAll(`#r-${r} .steps li`)],li=L[i-1];if(!li||li.classList.contains('ok'))return;li.classList.add('ok');stamp(r);try{navigator.vibrate&&navigator.vibrate(25)}catch(e){}
+ const all=L.every(l=>l.classList.contains('ok'));if(all)document.querySelector(`#r-${r} .aha`).classList.add('on');toast(all?'¡Sala completada! Leé la idea clave.':`Paso ${i} listo ✓`)}
 const svgPt=(svg,e)=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())};
 
 /* ---------- sala: matrices ---------- */
@@ -1286,6 +1338,17 @@ document.addEventListener('visibilitychange',()=>{if(!ac||!on)return;document.hi
 ui();
 }
 
+/* ---------- móvil: menú, barra y pasaporte ---------- */
+{
+const mnu=$('mnu'),sheet=$('sheet'),nav=document.querySelector('nav');
+const setM=o=>{sheet.hidden=!o;mnu.setAttribute('aria-expanded',o);mnu.setAttribute('aria-label',o?'Cerrar el menú':'Abrir el menú');mnu.classList.toggle('x',o);document.body.classList.toggle('menu-open',o)};
+mnu.addEventListener('click',()=>setM(sheet.hidden));
+sheet.addEventListener('click',e=>{if(e.target.closest('a'))setM(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!sheet.hidden)setM(false)});
+document.addEventListener('pointerdown',e=>{if(!sheet.hidden&&!e.target.closest('#sheet,#mnu'))setM(false)});
+addEventListener('scroll',()=>nav.classList.toggle('sc',scrollY>8),{passive:true});
+if(matchMedia('(pointer:coarse)').matches)$('bhint').textContent='Deslizá la página con el dedo para pasarla.';
+}
 /* ---------- scroll: frase, galería, barra, pasaporte ---------- */
 const fr=$('frase');
 fr.innerHTML=fr.innerHTML.replace(/<span class="a">(.*?)<\/span>|([^\s<]+)/g,(m,a,b)=>a?`<span class="w a">${a}</span>`:`<span class="w">${b}</span>`);
@@ -1295,7 +1358,7 @@ function onScroll(){
  const lr=lema.getBoundingClientRect(),lp=clamp(-lr.top/(lr.height-H),0,1);
  words.forEach((w,i)=>w.classList.toggle('on',i<(lp*1.15)*words.length));
  if(W>=820){const tr=tray.getBoundingClientRect(),tp=clamp(-tr.top/(tr.height-H),0,1);track.style.transform=`translateX(${-tp*Math.max(0,track.scrollWidth-W)}px)`}
- pass.classList.toggle('show',museo.getBoundingClientRect().top<H*.5);rotCube();yoUpd();teoUpdate();fxMove()}
+ pass.classList.toggle('show',museo.getBoundingClientRect().top<H*.5&&$('tesis').getBoundingClientRect().bottom>H*.4);rotCube();yoUpd();teoUpdate();fxMove()}
 addEventListener('scroll',onScroll,{passive:true});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');const c=e.target.querySelector('[data-count]');if(c&&!c.dataset.done){c.dataset.done=1;let n=0;const to=+c.dataset.count,st=()=>{c.textContent=++n;if(n<to)setTimeout(st,260)};RM?c.textContent=to:st()}}}),{threshold:.2});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
