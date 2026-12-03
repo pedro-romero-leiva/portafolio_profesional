@@ -431,6 +431,12 @@ details{border:0;border-top:1px solid var(--line);border-radius:0;background:non
 .mbig.bump{animation:bump .4s}@keyframes bump{40%{transform:scale(1.25)}}
 .door.open,.door.win{animation:dflip .55s}@keyframes dflip{0%{transform:perspective(500px) rotateY(0)}50%{transform:perspective(500px) rotateY(85deg)}}
 @media(prefers-reduced-motion:reduce){.mouth *,.mouth,.fsign,.bit,.fbar i,.fcirc,#ans circle,#rgs circle,.opts button,.gb,#qsvg *,.grp,.steps li::before,#fq,.mbig,.door{animation:none!important}}
+
+.mus .wv{display:none}.mus .wv rect{fill:var(--acc);stroke:none;transform-box:fill-box;transform-origin:center;animation:eq 1s ease-in-out infinite}
+.mus .wv rect:nth-child(2){animation-delay:.2s}.mus .wv rect:nth-child(3){animation-delay:.45s}.mus .wv rect:nth-child(4){animation-delay:.7s}
+.mus.on .nt{display:none}.mus.on .wv{display:block}.mus.on{border-color:var(--acc)}
+@keyframes eq{50%{transform:scaleY(.4)}}
+@media(prefers-reduced-motion:reduce){.mus .wv rect{animation:none}}
 </style>
 </head>
 <body>
@@ -439,7 +445,7 @@ details{border:0;border-top:1px solid var(--line);border-radius:0;background:non
 <div id="bar"></div>
 <nav aria-label="Principal">
  <b>Pedro Romero<i>.</i></b>
- <div><a href="#sobre">Sobre mí</a><a href="#museo">Museo</a><a href="#mas">Proyectos</a><a href="#contacto">Contacto</a><button class="tog" id="tog" aria-label="Cambiar a modo claro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" class="sun"/><path class="sun" d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/><path class="moon" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button></div>
+ <div><a href="#sobre">Sobre mí</a><a href="#museo">Museo</a><a href="#mas">Proyectos</a><a href="#contacto">Contacto</a><button class="tog mus" id="mus" title="Música generada con matemática" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="nt" d="M9 18V6l10-2v12"/><circle class="nt" cx="6.5" cy="18" r="2.5"/><circle class="nt" cx="16.5" cy="16" r="2.5"/><g class="wv"><rect x="3" y="10" width="2.4" height="4" rx="1"/><rect x="7.5" y="7" width="2.4" height="10" rx="1"/><rect x="12" y="4" width="2.4" height="16" rx="1"/><rect x="16.5" y="8" width="2.4" height="8" rx="1"/></g></svg></button><button class="tog" id="tog" aria-label="Cambiar a modo claro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" class="sun"/><path class="sun" d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/><path class="moon" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button></div>
 </nav>
 <div id="plac" aria-hidden="true"><b id="plb">Esfera</b><span id="pls">x² + y² + z² = r²</span></div>
 <div id="pass" role="status"><span id="stamps"></span><em id="passTxt" style="font-style:normal">Museo: 0 de 10 salas</em></div>
@@ -1248,6 +1254,38 @@ const bio=new IntersectionObserver(es=>{if(es[0].isIntersecting){bio.disconnect(
 document.querySelectorAll('.tool').forEach(b=>b.addEventListener('click',()=>openRoom(b.dataset.r,b)));
 
 $('cpy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('romeropedro57@gmail.com');$('cpy').textContent='¡Copiado!'}catch(e){$('cpy').textContent='romeropedro57@gmail.com'}});
+/* ---------- música generada con matemática ---------- */
+{
+const btn=$('mus');let ac=null,master=null,on=false,timer=0,nextT=0,chordI=0,nextChord=0,lastNote=7;
+const PHI=1.6180339887,mtof=m=>440*Math.pow(2,(m-69)/12);
+const SCALE=[48,50,52,55,57,60,62,64,67,69,72,74,76,79];
+const CHORDS=[[48,55,64,71],[45,52,60,67],[41,48,57,64],[43,50,59,64]];
+function build(){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=0;
+ const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;
+ const rev=ac.createConvolver(),len=ac.sampleRate*3.2,ir=ac.createBuffer(2,len,ac.sampleRate);
+ for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,2.6)}rev.buffer=ir;
+ const wet=ac.createGain();wet.gain.value=.55;master.connect(lp);lp.connect(ac.destination);lp.connect(rev);rev.connect(wet);wet.connect(ac.destination)}
+function pad(t,notes,dur){notes.forEach((m,k)=>{[-4,4].forEach(dt=>{const o=ac.createOscillator(),g=ac.createGain();o.type=k?'sine':'triangle';o.frequency.value=mtof(m);o.detune.value=dt;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.022,t+dur*.35);g.gain.linearRampToValueAtTime(0,t+dur*1.05);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur*1.1)})})}
+function bell(t,m,v){const f=mtof(m);[[1,1],[2,.28],[3.01,.08]].forEach(([h,a])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*h;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+(h===1?3.2:1.4));o.connect(g);g.connect(master);o.start(t);o.stop(t+3.4)})}
+function sched(){const now=ac.currentTime;
+ while(nextChord<now+1.5){pad(nextChord,CHORDS[chordI%4],8);chordI++;nextChord+=8}
+ while(nextT<now+1.5){if(Math.random()<.78){lastNote=clamp(lastNote+[-2,-1,-1,1,1,2,0,3,-3][Math.floor(Math.random()*9)],2,SCALE.length-1);bell(nextT,SCALE[lastNote],.07+Math.random()*.05);if(Math.random()<.18)bell(nextT+.618,SCALE[clamp(lastNote+2,0,SCALE.length-1)],.045)}
+  nextT+=[.618,1,1.618,1,2.618][Math.floor(Math.random()*5)]*.62}
+ timer=setTimeout(sched,400)}
+function play(){try{if(!ac)build();ac.resume();const t=ac.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(.9,t+2.5);
+ if(!timer){nextT=t+.3;nextChord=t+.1;sched()}on=true;ui()}catch(e){on=false;ui()}}
+function stop(){if(!ac)return;const t=ac.currentTime;master.gain.cancelScheduledValues(t);master.gain.setValueAtTime(master.gain.value,t);master.gain.linearRampToValueAtTime(0,t+1.2);
+ setTimeout(()=>{if(!on){clearTimeout(timer);timer=0;ac.suspend()}},1300);on=false;ui()}
+function ui(){btn.classList.toggle('on',on);btn.setAttribute('aria-pressed',on);btn.setAttribute('aria-label',on?'Apagar la música':'Encender música relajante')}
+btn.addEventListener('click',()=>{on?stop():play();try{localStorage.setItem('pr-music',on?'1':'0')}catch(e){}});
+let want=false;try{want=localStorage.getItem('pr-music')==='1'}catch(e){}
+if(want){const first=()=>{removeEventListener('pointerdown',first);if(!on)play()};addEventListener('pointerdown',first)}
+document.addEventListener('visibilitychange',()=>{if(!ac||!on)return;document.hidden?ac.suspend():ac.resume()});
+ui();
+}
+
 /* ---------- scroll: frase, galería, barra, pasaporte ---------- */
 const fr=$('frase');
 fr.innerHTML=fr.innerHTML.replace(/<span class="a">(.*?)<\/span>|([^\s<]+)/g,(m,a,b)=>a?`<span class="w a">${a}</span>`:`<span class="w">${b}</span>`);
